@@ -5,8 +5,8 @@
 </div>
 
 <p align="center">
-  <a href="./README.md"><img alt="README in English" src="https://img.shields.io/badge/English-DFE0E5"></a>
-  <a href="./README_zh.md"><img alt="簡體中文版自述文件" src="https://img.shields.io/badge/簡體中文-DFE0E5"></a>
+  <a href="./README_en.md"><img alt="README in English" src="https://img.shields.io/badge/English-DFE0E5"></a>
+  <a href="./README.md"><img alt="簡體中文版自述文件" src="https://img.shields.io/badge/簡體中文-DFE0E5"></a>
   <a href="./README_tzh.md"><img alt="繁體版中文自述文件" src="https://img.shields.io/badge/繁體中文-DBEDFA"></a>
   <a href="./README_ja.md"><img alt="日本語のREADME" src="https://img.shields.io/badge/日本語-DFE0E5"></a>
   <a href="./README_ko.md"><img alt="한국어" src="https://img.shields.io/badge/한국어-DFE0E5"></a>
@@ -58,7 +58,6 @@
 - 🏄 [開源社區](#-開源社區)
 - 🙌 [貢獻指南](#-貢獻指南)
 - 🤝 [商務合作](#-商務合作)
-- 👥 [加入社區](#-加入社區)
 
 </details>
 
