@@ -1,7 +1,7 @@
-<h1 align="center">知识库 RAG 平台</h1>
+<h1 align="center">Knowledge Base RAG Platform</h1>
 
 <p align="center">
-  面向企业知识库场景的检索增强生成（RAG）平台
+  An enterprise-oriented retrieval-augmented generation platform for knowledge bases
 </p>
 
 <p align="center">
@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="./README_en.md">English</a> |
-  <strong>简体中文</strong> |
+  <strong>English</strong> |
+  <a href="./README_zh.md">简体中文</a> |
   <a href="./README_tzh.md">繁體中文</a> |
   <a href="./README_ja.md">日本語</a> |
   <a href="./README_ko.md">한국어</a> |
@@ -25,206 +25,206 @@
   <a href="./README_ru.md">Русский</a>
 </p>
 
-## 项目简介
+## Overview
 
-这是一个面向企业知识库场景的检索增强生成平台。它把文档接入、解析切片、索引检索、Agent 工作流和知识编译整合到一套可部署的服务中，帮助团队将分散的资料转化为可检索、可追溯、可复用的知识资产。
+This project is a retrieval-augmented generation platform built for enterprise knowledge bases. It brings document ingestion, parsing and chunking, indexing and retrieval, agent workflows, and knowledge compilation into one deployable service, helping teams turn scattered material into searchable, traceable, and reusable knowledge assets.
 
-平台后端使用 Go 构建，前端使用 React + TypeScript，支持 Docker Compose 一键部署，也支持从源码编译运行。项目在开源 RAG 内核的基础上进行了工程整理、配置调整和文档重构，遵循 Apache-2.0 许可。
+The backend is written in Go and the frontend uses React + TypeScript. The platform can be deployed with Docker Compose or built and run from source. It is organized and re-documented from an open-source RAG core under the Apache-2.0 license.
 
-## 核心能力
+## Capabilities
 
-### 文档理解与解析
+### Document understanding and parsing
 
-- 支持 PDF、Word、PPT、Excel、TXT、图片、扫描件、网页和结构化数据等多种输入。
-- 内置 DeepDoc 版面分析、OCR 和表格识别，尽量保留复杂文档的结构信息。
-- 针对不同文件类型提供对应的解析器和后处理流程。
+- Accepts PDF, Word, PowerPoint, Excel, plain text, images, scanned pages, web pages, and structured data.
+- Uses DeepDoc for layout analysis, OCR, and table recognition to preserve the structure of complex documents.
+- Provides dedicated parsers and post-processing paths for different file families.
 
-### 可控文本切片
+### Controllable chunking
 
-- 提供多种切片模板，可按文档类型和业务场景选择策略。
-- 切片结果支持可视化预览和手动调整，便于控制召回质量。
-- 切片过程与最终答案之间保持可追溯关系。
+- Offers multiple chunking templates that can be selected per document type and use case.
+- Chunk results can be previewed visually and adjusted manually to improve retrieval quality.
+- Keeps a traceable relationship between chunks, retrieval results, and final answers.
 
-### 混合检索
+### Hybrid retrieval
 
-- 支持向量检索、全文检索和多路召回，并对结果进行融合重排序。
-- 可接入 Elasticsearch 或 Infinity 作为文档引擎。
-- 支持元数据过滤，便于按业务维度缩小检索范围。
+- Combines vector search, full-text search, and multi-route recall with fusion and reranking.
+- Supports Elasticsearch or Infinity as the document engine.
+- Allows metadata filters to narrow results by business dimensions.
 
 ### Agentic RAG
 
-- 面向复杂问题进行多步检索：先分析问题，再按需拆解、检索和核验证据。
-- 支持不同深度的推理模式，可在响应速度和检索完整性之间做取舍。
-- 适合需要跨文档、多轮推理的知识问答场景。
+- Handles complex questions with multi-step retrieval: analyze the question, decompose it when needed, retrieve evidence, and verify the result.
+- Supports different reasoning depths to balance latency and retrieval completeness.
+- Suited to cross-document, multi-hop knowledge question answering.
 
-### 知识编译
+### Knowledge compilation
 
-- 支持在文档级和知识库级生成结构化知识产物。
-- 可输出 Wiki、知识图谱、目录树、PageIndex、思维导图、时间线和技能等多种形态。
-- 编译模板、模型和处理规则可配置，产物支持查看、更新和重新生成。
+- Produces structured knowledge artifacts at both document and dataset level.
+- Can generate wikis, knowledge graphs, trees, PageIndex, mind maps, timelines, and skills.
+- Compilation templates, models, and processing rules are configurable; artifacts can be viewed, updated, and regenerated.
 
-### 可溯源问答
+### Traceable answers
 
-- 回答中附带关键引用和原文片段，便于核对依据。
-- 检索与生成过程解耦，出现问题时可以定位到具体文档和切片。
-- 通过引用约束和证据核验降低模型幻觉。
+- Answers include key citations and source snippets for verification.
+- Retrieval and generation are decoupled so issues can be traced back to specific documents and chunks.
+- Citation constraints and evidence checks help reduce hallucination.
 
-### 数据接入与集成
+### Data sources and integration
 
-- 支持本地文件、网页、Sitemap 和 Google BigQuery 等数据源。
-- 提供 REST API 和客户端 SDK，便于接入现有业务系统。
-- 支持模型提供商、Embedding 和 Reranker 的灵活配置。
+- Supports local files, web pages, sitemaps, and Google BigQuery as data sources.
+- Provides a REST API and client SDK for integration with existing systems.
+- Allows flexible configuration of model providers, embedding models, and rerankers.
 
-## 技术栈
+## Tech stack
 
-| 层级 | 技术选型 |
+| Layer | Technology |
 | --- | --- |
-| 后端 | Go 单进程服务，包含 Admin、API、Ingestor、Syncer 和 Chatter |
-| 前端 | React、TypeScript、Vite |
-| 文档解析 | DeepDoc、OCR、表格识别及原生静态库 |
-| 检索与索引 | Elasticsearch、Infinity |
-| 数据与消息 | MySQL/PostgreSQL、MinIO、Kvrocks、NATS、ClickHouse |
-| 部署 | Docker Compose，支持从源码构建 |
+| Backend | Go single-process service with Admin, API, Ingestor, Syncer, and Chatter |
+| Frontend | React, TypeScript, Vite |
+| Document parsing | DeepDoc, OCR, table recognition, and native static libraries |
+| Search and indexing | Elasticsearch, Infinity |
+| Data and messaging | MySQL/PostgreSQL, MinIO, Kvrocks, NATS, ClickHouse |
+| Deployment | Docker Compose or source build |
 
-## 目录结构
+## Repository layout
 
 ```text
 .
-├── cmd/            # 服务入口与 CLI
-├── internal/       # Go 后端核心代码
-├── web/            # React 前端
-├── conf/           # 配置模板
-├── docker/         # Docker Compose 与部署配置
-├── docs/           # 使用与开发文档
-├── sdk/            # 客户端 SDK
-├── tools/          # 构建与辅助脚本
-└── test/           # 测试用例
+├── cmd/            # Service entrypoints and CLI
+├── internal/       # Go backend core
+├── web/            # React frontend
+├── conf/           # Configuration templates
+├── docker/         # Docker Compose and deployment configuration
+├── docs/           # User and developer documentation
+├── sdk/            # Client SDKs
+├── tools/          # Build and helper scripts
+└── test/           # Tests
 ```
 
-## 快速开始（Docker 部署）
+## Quick start (Docker)
 
-### 环境要求
+### Requirements
 
-- 建议起步配置：4 核 CPU、16 GB 内存、50 GB 可用磁盘。实际需求取决于文档规模、解析任务和并发量。
-- Docker 24.0.0 及以上版本。
-- Docker Compose v2.26.1 及以上版本。
-- 当前版本暂不支持 macOS 部署。
+- Recommended starting point: 4 CPU cores, 16 GB RAM, and 50 GB free disk. Actual requirements depend on document volume, parsing workload, and concurrency.
+- Docker 24.0.0 or later.
+- Docker Compose v2.26.1 or later.
+- macOS deployment is not supported in the current release.
 
-### 启动步骤
+### Startup
 
-1. 获取代码并进入部署目录：
+1. Clone the repository and enter the deployment directory:
 
    ```bash
    git clone https://github.com/wangweilp/knowledge-base-rag.git
    cd knowledge-base-rag/docker
    ```
 
-2. 切换到当前发布标签：
+2. Check out the current release tag:
 
    ```bash
    git checkout v1.0.0
    ```
 
-3. 如果使用 Elasticsearch，请把宿主机 `vm.max_map_count` 调整到至少 `262144`；使用 Infinity 时可跳过：
+3. If you use Elasticsearch, set `vm.max_map_count` on the host to at least `262144`. Skip this step for Infinity:
 
    ```bash
    sudo sysctl -w vm.max_map_count=262144
    ```
 
-4. 按需修改 `docker/.env` 中的镜像、端口、密码和文档引擎配置。需要更换镜像源时，修改 `RAGFLOW_IMAGE` 即可。
+4. Adjust the image, ports, passwords, and document engine in `docker/.env` as needed. To use a different image source, change `RAGFLOW_IMAGE`.
 
-5. 启动服务：
+5. Start the services:
 
    ```bash
    docker compose -f docker-compose.yml up -d
    ```
 
-   默认配置下，容器入口会先执行数据库迁移，然后启动 Admin、API、Ingestor、Syncer 等服务。
+   With the default configuration, the container entrypoint runs database migrations before starting Admin, API, Ingestor, Syncer, and related services.
 
-6. 检查依赖容器状态和 API 健康状态：
+6. Check dependency containers and API health:
 
    ```bash
    docker ps
    curl -f http://localhost/api/v1/system/healthz
    ```
 
-   返回 HTTP 200 后，在浏览器访问服务器地址并登录。默认 HTTP 端口为 `80`，未修改配置时无需在地址中写端口。
+   After an HTTP 200 response, open the server address in a browser and sign in. The default HTTP port is `80`; if you have not changed it, no port is needed in the URL.
 
-7. 登录后进入模型提供商页面，配置 LLM、Embedding 和 Reranker 的模型名称、服务地址和 API Key，即可开始创建知识库。
+7. After signing in, configure an LLM, an embedding model, and a reranker on the model provider page, then create a knowledge base.
 
-   如果启动异常，可以查看容器日志：
+   If startup fails, inspect the container logs:
 
    ```bash
    docker logs --tail 50 ragflow-cpu
    ```
 
-### 停止与清理
+### Stop and clean up
 
 ```bash
 cd knowledge-base-rag/docker
 docker compose -f docker-compose.yml down
 ```
 
-如需同时删除数据卷，请确认数据已备份后再执行 `docker compose -f docker-compose.yml down -v`。
+To remove data volumes as well, back up your data first, then run `docker compose -f docker-compose.yml down -v`.
 
-## 从源码启动
+## Run from source
 
-源码启动适合本地开发、调试和二次开发。Docker 部署无需安装 Go 编译器；源码启动需要准备以下依赖。
+Running from source is intended for local development, debugging, and customization. Docker deployment does not require a Go compiler; a source build needs the following dependencies.
 
-### 前置依赖
+### Prerequisites
 
-- Go 1.27（以 `go.mod` 为准）
-- Clang 20、LLD 20
-- CMake 4.0 及以上版本
-- PCRE2 开发文件
-- Python 与 `uv`（用于下载构建依赖）
-- Node.js 与 npm（仅前端开发需要）
+- Go 1.27 (see `go.mod` for the exact version)
+- Clang 20 and LLD 20
+- CMake 4.0 or later
+- PCRE2 development files
+- Python and `uv` for dependency preparation
+- Node.js and npm only for frontend development
 
-### 构建与运行
+### Build and run
 
-1. 获取代码并进入项目目录：
+1. Clone the repository and enter the project directory:
 
    ```bash
    git clone https://github.com/wangweilp/knowledge-base-rag.git
    cd knowledge-base-rag
    ```
 
-2. 下载构建和运行所需的原生库、模型与词表：
+2. Download native libraries, models, and vocabulary files:
 
    ```bash
    uv run tools/scripts/download_dev_deps.py
    ```
 
-   脚本会把原生静态库下载到 `~/ragflow-native-libs`，把 cl100k 词表、DeepDoc 模型和分词器资源写入 `deps/`。重复运行会跳过已有文件。
+   The script downloads native static libraries to `~/ragflow-native-libs` and writes the cl100k vocabulary, DeepDoc models, and tokenizer assets into `deps/`. Re-running it skips files that already exist.
 
-3. 编译后端：
+3. Build the backend:
 
    ```bash
    ./build.sh --all
    ```
 
-4. 启动本地依赖服务：
+4. Start the local dependencies:
 
    ```bash
    sudo sysctl -w vm.max_map_count=262144
    docker compose --env-file docker/.env -f docker/docker-compose-base.yml up -d --wait es01 mysql minio nats kvrocks
    ```
 
-5. 启动 RAGFlow 服务：
+5. Start the server:
 
    ```bash
    ./bin/ragflow_server
    ```
 
-   开源版在单个 Go 进程中运行 Admin、API、Ingestor、Syncer 和 Chatter。Admin 默认监听 `9381`，API 默认监听 `9380`。启动参数可通过 `./bin/ragflow_server --help` 查看。
+   The open-source build runs Admin, API, Ingestor, Syncer, and Chatter in one Go process. Admin listens on `9381` and the API on `9380` by default. Run `./bin/ragflow_server --help` to see startup options.
 
-6. 确认 API 就绪：
+6. Verify API readiness:
 
    ```bash
    curl -f http://127.0.0.1:9380/api/v1/system/healthz
    ```
 
-7. 前端开发：
+7. Frontend development:
 
    ```bash
    cd web
@@ -232,30 +232,30 @@ docker compose -f docker-compose.yml down
    npm run dev
    ```
 
-完整的源码启动与验证步骤见[从源码启动服务](./docs/develop/launch_ragflow_from_source.md)。
+For the complete source startup and verification flow, see [Launch from source](./docs/develop/launch_ragflow_from_source.md).
 
-## 文档
+## Documentation
 
-- [快速入门](./docs/quickstart.mdx)
-- [Docker 部署配置](./docker/README.md)
-- [源码启动与验证](./docs/develop/launch_ragflow_from_source.md)
-- [Docker 镜像构建](./docs/develop/build_docker_image.mdx)
-- [常见问题](./docs/faq.mdx)
-- [开发与贡献](./docs/develop/contributing.md)
+- [Quickstart](./docs/quickstart.mdx)
+- [Docker configuration](./docker/README.md)
+- [Source startup and verification](./docs/develop/launch_ragflow_from_source.md)
+- [Docker image build](./docs/develop/build_docker_image.mdx)
+- [FAQ](./docs/faq.mdx)
+- [Development and contribution](./docs/develop/contributing.md)
 
-## 参与贡献
+## Contributing
 
-欢迎通过 Issue 反馈问题、提出建议，或通过 Pull Request 提交改进：
+Issues and pull requests are welcome:
 
-- 问题反馈：https://github.com/wangweilp/knowledge-base-rag/issues
-- 提交代码：https://github.com/wangweilp/knowledge-base-rag/pulls
+- Report an issue: https://github.com/wangweilp/knowledge-base-rag/issues
+- Submit a pull request: https://github.com/wangweilp/knowledge-base-rag/pulls
 
-提交前请先阅读[贡献指南](./docs/develop/contributing.md)。
+Please read the [contribution guide](./docs/develop/contributing.md) before submitting changes.
 
-## 许可证与致谢
+## License and acknowledgements
 
-本项目遵循 [Apache-2.0](./LICENSE) 许可。
+This project is released under the [Apache-2.0](./LICENSE) license.
 
-项目基于 RAGFlow 开源版整理和重构，相关版权归原作者所有。使用、修改和分发时请遵守许可证及原项目的版权声明。
+It is organized and refactored from the RAGFlow open-source edition. Copyright for the original work remains with its authors; use, modification, and distribution must comply with the license and the original copyright notices.
 
-当前仓库对应 `v1.0.0` 版本，标签为 `v1.0.0`。
+This repository corresponds to version `v1.0.0` (tag `v1.0.0`).
