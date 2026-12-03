@@ -19,7 +19,7 @@ Reference: `docs/quickstart.mdx`, `docker/README.md`, `docker/.env`.
 sysctl vm.max_map_count
 sudo sysctl -w vm.max_map_count=262144   # persist in /etc/sysctl.conf
 
-git clone https://github.com/infiniflow/ragflow.git
+git clone https://github.com/wangweilp/knowledge-base-rag.git
 cd ragflow/docker
 git checkout v1.0.0                      # or another release tag
 # Before first `up`: set a unique ADMIN_DEFAULT_PASSWORD in docker/.env

@@ -7,7 +7,7 @@
     "url": "https://ragflow.io"
   },
   "homepage": "https://ragflow.io",
-  "repository": "https://github.com/infiniflow/ragflow",
+  "repository": "https://github.com/wangweilp/knowledge-base-rag",
   "license": "Apache-2.0",
   "keywords": [
     "ragflow",
@@ -38,7 +38,7 @@
       "Write a script that uploads and parses these PDFs into RAGFlow"
     ],
     "brandColor": "#1070E0",
-    "composerIcon": "https://raw.githubusercontent.com/infiniflow/ragflow/main/web/public/logo.svg",
-    "logo": "https://raw.githubusercontent.com/infiniflow/ragflow/main/web/public/logo.svg"
+    "composerIcon": "https://raw.githubusercontent.com/wangweilp/knowledge-base-rag/main/web/public/logo.svg",
+    "logo": "https://raw.githubusercontent.com/wangweilp/knowledge-base-rag/main/web/public/logo.svg"
   }
 }

@@ -13,19 +13,19 @@ The release workflow builds the binaries with `CGO_ENABLED=0`, uploads `SHA256SU
 Use the script maintained in the RAGFlow repository:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/infiniflow/ragflow/main/tools/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/wangweilp/knowledge-base-rag/main/tools/scripts/install.sh | sh
 ```
 
 Install a specific version:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/infiniflow/ragflow/main/tools/scripts/install.sh | VERSION=v1.0.0 sh
+curl -fsSL https://raw.githubusercontent.com/wangweilp/knowledge-base-rag/main/tools/scripts/install.sh | VERSION=v1.0.0 sh
 ```
 
 Install to a user-writable directory:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/infiniflow/ragflow/main/tools/scripts/install.sh | INSTALL_DIR="$HOME/.local/bin" sh
+curl -fsSL https://raw.githubusercontent.com/wangweilp/knowledge-base-rag/main/tools/scripts/install.sh | INSTALL_DIR="$HOME/.local/bin" sh
 ```
 
 The Unix installer:
@@ -41,7 +41,7 @@ The Unix installer:
 Run the repository script in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/infiniflow/ragflow/main/tools/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/wangweilp/knowledge-base-rag/main/tools/scripts/install.ps1 | iex
 ```
 Install a specific version:
 
