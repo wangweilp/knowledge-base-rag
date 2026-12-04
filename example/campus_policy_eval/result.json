@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "answerable": {
+      "total": 8,
+      "baseline": 3,
+      "filtered": 8
+    },
+    "no_evidence": {
+      "total": 2,
+      "baseline": 0,
+      "filtered": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "expected": "card-s24-01",
+      "baseline": "card-f25-01",
+      "filtered": "card-s24-01"
+    },
+    {
+      "id": "Q02",
+      "expected": "card-s25-01",
+      "baseline": "card-f25-01",
+      "filtered": "card-s25-01"
+    },
+    {
+      "id": "Q03",
+      "expected": "card-f25-01",
+      "baseline": "card-f25-01",
+      "filtered": "card-f25-01"
+    },
+    {
+      "id": "Q04",
+      "expected": "trans-s24-01",
+      "baseline": "trans-s24-01",
+      "filtered": "trans-s24-01"
+    },
+    {
+      "id": "Q05",
+      "expected": "trans-s26-01",
+      "baseline": "trans-s24-01",
+      "filtered": "trans-s26-01"
+    },
+    {
+      "id": "Q06",
+      "expected": "park-f24-01",
+      "baseline": "park-f24-01",
+      "filtered": "park-f24-01"
+    },
+    {
+      "id": "Q07",
+      "expected": "park-f25-01",
+      "baseline": "park-f24-01",
+      "filtered": "park-f25-01"
+    },
+    {
+      "id": "Q08",
+      "expected": "park-s25-01",
+      "baseline": "park-f24-01",
+      "filtered": "park-s25-01"
+    },
+    {
+      "id": "Q09",
+      "expected": null,
+      "baseline": "card-f25-01",
+      "filtered": null
+    },
+    {
+      "id": "Q10",
+      "expected": null,
+      "baseline": "card-f25-01",
+      "filtered": null
+    }
+  ]
+}

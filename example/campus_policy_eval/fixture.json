@@ -1,0 +1,25 @@
+{
+  "description": "虚构校园办事指南。日期范围左闭右开，样本只用于检索演示。",
+  "documents": [
+    {"id":"S-CARD-24","chunk_id":"card-s24-01","title":"学生校园卡补办办法（旧版）","audience":"学生","from":"2024-09-01","until":"2025-09-01","text":"校园卡遗失后先挂失。学生持证件到东区卡务窗口申请补办。"},
+    {"id":"S-CARD-25","chunk_id":"card-s25-01","title":"学生校园卡补办办法（修订版）","audience":"学生","from":"2025-09-01","until":null,"text":"校园卡遗失后先挂失。学生持证件到西区服务大厅申请补办。"},
+    {"id":"F-CARD-25","chunk_id":"card-f25-01","title":"教职工校园卡补办办法","audience":"教职工","from":"2025-03-01","until":null,"text":"校园卡遗失后先挂失。教职工持工号到人事服务台申请补办。"},
+    {"id":"S-TRANS-24","chunk_id":"trans-s24-01","title":"学生成绩单盖章办法（旧版）","audience":"学生","from":"2024-09-01","until":"2026-02-01","text":"申请纸质成绩单盖章，请将成绩单交学院教学秘书办理。"},
+    {"id":"S-TRANS-26","chunk_id":"trans-s26-01","title":"学生成绩单盖章办法（修订版）","audience":"学生","from":"2026-02-01","until":null,"text":"申请纸质成绩单盖章，请在教务自助终端打印带电子签章的成绩单。"},
+    {"id":"F-PARK-24","chunk_id":"park-f24-01","title":"教职工停车证续期办法（旧版）","audience":"教职工","from":"2024-09-01","until":"2025-07-01","text":"办理停车证续期，须携带行驶证到北门保卫值班室登记。"},
+    {"id":"F-PARK-25","chunk_id":"park-f25-01","title":"教职工停车证续期办法（修订版）","audience":"教职工","from":"2025-07-01","until":null,"text":"办理停车证续期，请到校内交通服务小程序上传行驶证。"},
+    {"id":"S-PARK-25","chunk_id":"park-s25-01","title":"学生停车证续期办法","audience":"学生","from":"2025-07-01","until":null,"text":"办理停车证续期，学生须持导师签字的申请表到学院办公室登记。"}
+  ],
+  "cases": [
+    {"id":"Q01","question":"校园卡补办去哪里？","audience":"学生","as_of":"2025-08-31","expected":"card-s24-01"},
+    {"id":"Q02","question":"校园卡补办去哪里？","audience":"学生","as_of":"2025-09-01","expected":"card-s25-01"},
+    {"id":"Q03","question":"校园卡补办去哪里？","audience":"教职工","as_of":"2025-09-01","expected":"card-f25-01"},
+    {"id":"Q04","question":"纸质成绩单盖章怎么办理？","audience":"学生","as_of":"2026-01-31","expected":"trans-s24-01"},
+    {"id":"Q05","question":"纸质成绩单盖章怎么办理？","audience":"学生","as_of":"2026-02-01","expected":"trans-s26-01"},
+    {"id":"Q06","question":"停车证续期到哪里登记？","audience":"教职工","as_of":"2025-06-30","expected":"park-f24-01"},
+    {"id":"Q07","question":"停车证续期到哪里登记？","audience":"教职工","as_of":"2025-07-01","expected":"park-f25-01"},
+    {"id":"Q08","question":"停车证续期到哪里登记？","audience":"学生","as_of":"2025-07-01","expected":"park-s25-01"},
+    {"id":"Q09","question":"校园卡补办去哪里？","audience":"访客","as_of":"2025-09-01","expected":null},
+    {"id":"Q10","question":"校园卡补办去哪里？","audience":"学生","as_of":"2024-08-31","expected":null}
+  ]
+}
