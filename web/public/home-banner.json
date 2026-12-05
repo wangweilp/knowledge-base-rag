@@ -2,7 +2,7 @@
   "slides": [
     {
       "id": "compilation",
-      "image": "home-banner/compilation.svg",
+      "image": "knowledge-layers.jpg",
       "title": {
         "zh": "尝试编译模板",
         "en": "Try compilation cover"
@@ -14,7 +14,7 @@
     },
     {
       "id": "retrieval",
-      "image": "home-banner/retrieval.svg",
+      "image": "knowledge-layers.jpg",
       "title": {
         "zh": "从检索到答案，每一步都清晰",
         "en": "From retrieval to answers, with clarity"

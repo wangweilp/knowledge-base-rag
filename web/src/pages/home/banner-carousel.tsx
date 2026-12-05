@@ -22,9 +22,15 @@ type BannerSlideProps = {
   image?: string;
   title: string;
   description: string;
+  showControls: boolean;
 };
 
-function BannerSlide({ image, title, description }: BannerSlideProps) {
+function BannerSlide({
+  image,
+  title,
+  description,
+  showControls,
+}: BannerSlideProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const imageUrl = image ? buildHomeBannerAssetUrl(image) : undefined;
   const showImage = Boolean(imageUrl) && !imageFailed;
@@ -36,24 +42,29 @@ function BannerSlide({ image, title, description }: BannerSlideProps) {
   return (
     <div
       className={cn(
-        'grid h-[200px] min-w-0 grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-xl border border-border-default bg-bg-input sm:grid-rows-1',
-        showImage && 'sm:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]',
+        'grid h-full min-h-[210px] min-w-0 sm:min-h-[250px]',
+        showImage && 'sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
       )}
     >
-      <div className="order-2 flex min-w-0 flex-col justify-center gap-2 p-5 sm:order-1 sm:gap-3 sm:p-8 lg:p-10">
-        <p className="line-clamp-2 break-words text-sm leading-relaxed text-text-secondary sm:text-base">
-          {description}
-        </p>
-        <h2 className="line-clamp-2 break-words text-xl font-semibold leading-snug text-accent-primary sm:text-2xl lg:text-3xl">
+      <div
+        className={cn(
+          'relative z-10 flex min-w-0 flex-col justify-center gap-3 px-5 py-7 sm:px-8 lg:px-10',
+          showControls && 'pb-14 sm:pb-16',
+        )}
+      >
+        <h2 className="line-clamp-3 break-words text-xl font-semibold leading-tight tracking-tight text-brand-panel-text sm:text-2xl xl:text-4xl">
           {title}
         </h2>
+        <p className="line-clamp-3 max-w-md break-words text-sm leading-relaxed text-brand-panel-muted sm:text-base">
+          {description}
+        </p>
       </div>
       {showImage && (
-        <div className="order-1 min-h-0 overflow-hidden sm:order-2">
+        <div className="relative hidden min-w-0 sm:block">
           <img
             src={imageUrl!}
             alt={title}
-            className="size-full object-cover"
+            className="absolute inset-y-0 left-1/2 aspect-square h-full max-w-full -translate-x-1/2 scale-125 object-cover [mask-image:radial-gradient(closest-side,black_68%,transparent)]"
             onError={handleImageError}
           />
         </div>
@@ -79,7 +90,7 @@ function BannerDot({ index, label, selected, onSelect }: BannerDotProps) {
       type="button"
       variant="static"
       size="auto"
-      className="size-7 rounded-full p-0 hover:bg-bg-card focus-visible:bg-bg-card focus-visible:ring-2 focus-visible:ring-accent-primary"
+      className="size-7 rounded-full p-0 hover:bg-brand-highlight/10 focus-visible:ring-2 focus-visible:ring-brand-highlight"
       aria-label={label}
       aria-pressed={selected}
       onClick={handleClick}
@@ -87,7 +98,7 @@ function BannerDot({ index, label, selected, onSelect }: BannerDotProps) {
       <span
         className={cn(
           'block h-1.5 rounded-full transition-all',
-          selected ? 'w-6 bg-accent-primary' : 'w-1.5 bg-border-button',
+          selected ? 'w-5 bg-brand-highlight' : 'w-1.5 bg-brand-panel-muted',
         )}
       />
     </Button>
@@ -156,7 +167,7 @@ export function BannerCarousel() {
       opts={carouselOptions}
       plugins={autoplayPlugins}
       setApi={setCarouselApi}
-      className="w-full"
+      className="w-full overflow-hidden rounded-2xl border border-brand-highlight/15 bg-brand-panel"
       aria-label={t('home.banner')}
     >
       <CarouselContent className="ml-0">
@@ -170,12 +181,13 @@ export function BannerCarousel() {
               image={slide.image}
               title={slide.title[textLanguage]}
               description={slide.description[textLanguage]}
+              showControls={hasMultipleSlides}
             />
           </CarouselItem>
         ))}
       </CarouselContent>
       {hasMultipleSlides && (
-        <div className="mt-3 flex items-center justify-center gap-1">
+        <div className="absolute bottom-4 start-5 z-10 flex items-center gap-0.5 sm:start-8 lg:start-10">
           {slides.map((slide, index) => (
             <BannerDot
               key={slide.id}

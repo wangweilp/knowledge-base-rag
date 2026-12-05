@@ -6,7 +6,6 @@ import { rsaPsw } from '@/utils';
 import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Spotlight from '@/components/spotlight';
 import { Button, ButtonLoading } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -23,9 +22,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, UseFormReturn } from 'react-hook-form';
 import { z } from 'zod';
 import { NICKNAME_PATTERN } from '../user-setting/profile/constants';
-import { BgSvg } from './bg';
 import FlipCard3D, { FlipFaceContext } from './card';
-import './index.less';
 import { LanguageSwitch } from './language-switch';
 
 type LoginFormContentProps = {
@@ -53,16 +50,16 @@ function LoginFormContent({
   const isActiveFace = isLoginPage ? face === 'front' : face === 'back';
 
   return (
-    <div className="flex flex-col items-center justify-center w-full">
-      <div className="text-center mb-8">
-        <h2 className="text-xl font-semibold text-text-primary">
+    <div className="w-full min-w-0">
+      <div className="mb-8 space-y-2">
+        <h1 className="break-words text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">
           {title === 'login' ? t('loginTitle') : t('signUpTitle')}
-        </h2>
+        </h1>
       </div>
-      <div className=" w-full max-w-[540px] bg-bg-component backdrop-blur-sm rounded-2xl shadow-xl pt-14 pl-10 pr-10 pb-2 border border-border-button ">
+      <div className="w-full">
         <Form {...form}>
           <form
-            className="flex flex-col gap-8 text-text-primary "
+            className="flex flex-col gap-5 text-text-primary"
             data-testid="auth-form"
             data-active={isActiveFace ? 'true' : undefined}
             onSubmit={form.handleSubmit(onCheck)}
@@ -78,6 +75,7 @@ function LoginFormContent({
                       data-testid="auth-email"
                       placeholder={t('emailPlaceholder')}
                       autoComplete="email"
+                      className="h-12 rounded-lg border bg-bg-component px-4 placeholder:text-text-secondary/80"
                       {...field}
                     />
                   </FormControl>
@@ -97,6 +95,7 @@ function LoginFormContent({
                         data-testid="auth-nickname"
                         placeholder={t('nicknamePlaceholder')}
                         autoComplete="username"
+                        className="h-12 rounded-lg border bg-bg-component px-4 placeholder:text-text-secondary/80"
                         {...field}
                       />
                     </FormControl>
@@ -118,6 +117,7 @@ function LoginFormContent({
                         data-testid="auth-password"
                         type={'password'}
                         placeholder={t('passwordPlaceholder')}
+                        className="h-12 rounded-lg border bg-bg-component px-4 placeholder:text-text-secondary/80"
                         autoComplete={
                           title === 'login'
                             ? 'current-password'
@@ -150,7 +150,7 @@ function LoginFormContent({
                       </FormControl>
                       <FormLabel
                         className={cn('cursor-pointer', {
-                          'text-text-disabled': !field.value,
+                          'text-text-secondary': !field.value,
                           'text-text-primary': field.value,
                         })}
                       >
@@ -166,33 +166,29 @@ function LoginFormContent({
               data-testid="auth-submit"
               type="submit"
               loading={loading}
-              className="bg-metallic-gradient border-b-[#00BEB4] border-b-2 hover:bg-metallic-gradient hover:border-b-[#02bcdd] w-full my-8"
+              size="xl"
+              className="mt-1 w-full rounded-lg bg-brand-highlight font-semibold text-brand-panel hover:bg-brand-highlight/90 focus-visible:bg-brand-highlight/90 focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base"
             >
               {title === 'login' ? t('login') : t('continue')}
             </ButtonLoading>
           </form>
         </Form>
 
-        <div className="mt-10 flex items-center justify-between gap-4">
-          <LanguageSwitch />
-          {(title === 'register' || (title === 'login' && registerEnabled)) && (
-            <p className="min-w-0 text-right text-text-disabled text-sm">
-              {title === 'login' ? t('signInTip') : t('signUpTip')}
-              <Button
-                data-testid={
-                  title === 'login'
-                    ? 'auth-toggle-register'
-                    : 'auth-toggle-login'
-                }
-                variant={'transparent'}
-                onClick={changeTitle}
-                className="text-accent-primary/90 hover:text-accent-primary hover:bg-transparent font-medium border-none transition-colors duration-200"
-              >
-                {title === 'login' ? t('signUp') : t('login')}
-              </Button>
-            </p>
-          )}
-        </div>
+        {(title === 'register' || (title === 'login' && registerEnabled)) && (
+          <p className="mt-5 border-t border-border-button pt-4 text-sm text-text-secondary">
+            {title === 'login' ? t('signInTip') : t('signUpTip')}
+            <Button
+              data-testid={
+                title === 'login' ? 'auth-toggle-register' : 'auth-toggle-login'
+              }
+              variant={'transparent'}
+              onClick={changeTitle}
+              className="border-none font-semibold text-brand-accent hover:bg-transparent hover:text-brand-accent hover:underline focus-visible:bg-bg-card"
+            >
+              {title === 'login' ? t('signUp') : t('login')}
+            </Button>
+          </p>
+        )}
       </div>
     </div>
   );
@@ -299,57 +295,47 @@ const Login = () => {
   };
 
   return (
-    <>
-      <Spotlight opcity={0.4} coverage={60} color={'rgb(128, 255, 248)'} />
-      <Spotlight
-        opcity={0.3}
-        coverage={12}
-        X={'10%'}
-        Y={'-10%'}
-        color={'rgb(128, 255, 248)'}
-      />
-      <Spotlight
-        opcity={0.3}
-        coverage={12}
-        X={'90%'}
-        Y={'-10%'}
-        color={'rgb(128, 255, 248)'}
-      />
-      <div className=" h-[inherit] relative overflow-auto">
-        <BgSvg isPaused />
-
-        <div className="z-20 absolute top-3 flex flex-col items-center mb-12 w-full text-text-primary">
-          <div className="flex items-center mb-4 w-full pl-10 pt-10 ">
-            <div className="w-12 h-12 p-2 rounded-lg flex items-center justify-center mr-3">
-              <img
-                src={'/logo.svg'}
-                alt="logo"
-                className="size-8 mr-[12] cursor-pointer"
-              />
-            </div>
-            <div className="text-xl font-bold self-center">RAGFlow</div>
+    <main className="size-full overflow-y-auto bg-bg-base">
+      <div className="mx-auto grid min-h-full max-w-[1920px] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <aside className="relative isolate m-3 hidden flex-col justify-between overflow-hidden rounded-2xl border border-brand-highlight/15 bg-brand-panel p-8 text-brand-panel-text md:flex lg:m-4 lg:p-12">
+          <img
+            src={`${import.meta.env.BASE_URL}knowledge-layers.jpg`}
+            alt=""
+            className="pointer-events-none absolute inset-0 -z-10 size-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_74%)]"
+          />
+          <div className="flex items-center gap-3 text-xl font-semibold tracking-tight">
+            <img src="/logo.svg" alt="" className="size-10" />
+            RAGFlow
           </div>
-          <h1 className="text-[36px] font-medium  text-center mb-2">
+          <p className="mt-40 max-w-lg break-words text-2xl font-medium leading-tight tracking-tight lg:text-4xl">
             {t('title')}
-          </h1>
-        </div>
-        <div className="relative z-10 flex flex-col items-center justify-center min-h-[1050px] px-4 sm:px-6 lg:px-8">
-          {/* Login Form */}
-          <FlipCard3D isLoginPage={isLoginPage}>
-            <LoginFormContent
-              isLoginPage={isLoginPage}
-              title={title}
-              form={form}
-              loading={loading}
-              onCheck={onCheck}
-              changeTitle={changeTitle}
-              registerEnabled={registerEnabled}
-              t={t}
-            />
-          </FlipCard3D>
-        </div>
+          </p>
+        </aside>
+        <section className="flex min-w-0 flex-col px-6 sm:px-8 lg:px-12">
+          <header className="flex shrink-0 items-center justify-between gap-4 py-5 md:justify-end">
+            <div className="flex min-w-0 items-center gap-2.5 font-semibold tracking-tight md:hidden">
+              <img src="/logo.svg" alt="" className="size-9 shrink-0" />
+              <span className="truncate">RAGFlow</span>
+            </div>
+            <LanguageSwitch />
+          </header>
+          <div className="mx-auto flex w-full max-w-[400px] flex-1 items-center pb-12 pt-8 md:py-12">
+            <FlipCard3D isLoginPage={isLoginPage}>
+              <LoginFormContent
+                isLoginPage={isLoginPage}
+                title={title}
+                form={form}
+                loading={loading}
+                onCheck={onCheck}
+                changeTitle={changeTitle}
+                registerEnabled={registerEnabled}
+                t={t}
+              />
+            </FlipCard3D>
+          </div>
+        </section>
       </div>
-    </>
+    </main>
   );
 };
 

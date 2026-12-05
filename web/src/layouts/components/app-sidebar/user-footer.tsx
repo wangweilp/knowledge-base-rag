@@ -89,13 +89,13 @@ export function UserFooter() {
   return (
     <footer
       className={cn(
-        'mt-auto flex shrink-0 flex-col gap-2 p-2',
+        'mt-auto flex shrink-0 flex-col gap-2 border-t border-border-button p-2',
         !collapsed && 'md:p-3',
       )}
     >
       <div
         className={cn(
-          'flex items-center justify-center gap-1',
+          'flex items-center justify-center gap-1 empty:hidden',
           !collapsed && 'md:justify-end',
         )}
       >

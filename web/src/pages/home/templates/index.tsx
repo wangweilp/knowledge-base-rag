@@ -27,15 +27,21 @@ export function Templates() {
   }, []);
 
   return (
-    <section aria-labelledby="home-templates-title">
-      <h2 id="home-templates-title" className="mb-5 text-2xl font-semibold">
+    <section
+      className="border-t border-border-button pt-6"
+      aria-labelledby="home-templates-title"
+    >
+      <h2
+        id="home-templates-title"
+        className="mb-4 text-lg font-semibold tracking-tight sm:text-xl"
+      >
         {t('home.templates')}
       </h2>
       <PillToggleGroup
         options={tabOptions}
         value={activeTab}
         onChange={handleTabChange}
-        className="mb-6 gap-3"
+        className="mb-5 flex-wrap gap-2 [&_[data-state=on]]:border-brand-accent/40 [&_[data-state=on]]:bg-brand-accent/10 [&_[data-state=on]]:text-brand-accent"
       />
       {activeTab === FlowType.Compiler && <CompilationView />}
       {activeTab === FlowType.Agent && <WorkflowView />}

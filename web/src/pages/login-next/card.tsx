@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react';
+import React, { createContext } from 'react';
 import './index.less';
 
 export const FlipFaceContext = createContext<'front' | 'back'>('front');
@@ -9,15 +9,7 @@ type IProps = {
 };
 const FlipCard3D = (props: IProps) => {
   const { children, isLoginPage } = props;
-  const [isFlipped, setIsFlipped] = useState(false);
-  useEffect(() => {
-    console.log('title', isLoginPage);
-    if (isLoginPage) {
-      setIsFlipped(false);
-    } else {
-      setIsFlipped(true);
-    }
-  }, [isLoginPage]);
+  const isFlipped = !isLoginPage;
   const isBackfaceVisibilitySupported = () => {
     return (
       CSS.supports('backface-visibility', 'hidden') ||
@@ -29,14 +21,17 @@ const FlipCard3D = (props: IProps) => {
   return (
     <>
       {isBackfaceVisibilitySupported() && (
-        <div className="relative w-full h-full perspective-1000">
+        <div className="w-full min-w-0 perspective-1000">
           <div
-            className={`relative w-full h-full transition-transform transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}`}
+            className={`grid w-full min-w-0 transition-transform transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}`}
           >
             {/* Front Face */}
             <div
-              className="absolute inset-0 flex items-center justify-center backface-hidden rotate-y-0"
-              {...(!isFlipped ? { 'data-testid': 'auth-card-active' } : {})}
+              className="col-start-1 row-start-1 min-w-0 backface-hidden rotate-y-0"
+              aria-hidden={isFlipped}
+              {...(isFlipped
+                ? { inert: '' }
+                : { 'data-testid': 'auth-card-active' })}
             >
               <FlipFaceContext.Provider value="front">
                 {children}
@@ -45,8 +40,11 @@ const FlipCard3D = (props: IProps) => {
 
             {/* Back Face */}
             <div
-              className="absolute inset-0 flex items-center justify-center backface-hidden rotate-y-180"
-              {...(isFlipped ? { 'data-testid': 'auth-card-active' } : {})}
+              className="col-start-1 row-start-1 min-w-0 backface-hidden rotate-y-180"
+              aria-hidden={!isFlipped}
+              {...(isFlipped
+                ? { 'data-testid': 'auth-card-active' }
+                : { inert: '' })}
             >
               <FlipFaceContext.Provider value="back">
                 {children}
@@ -56,7 +54,7 @@ const FlipCard3D = (props: IProps) => {
         </div>
       )}
       {!isBackfaceVisibilitySupported() && (
-        <div data-testid="auth-card-active">
+        <div className="w-full min-w-0" data-testid="auth-card-active">
           <FlipFaceContext.Provider value={isFlipped ? 'back' : 'front'}>
             {children}
           </FlipFaceContext.Provider>

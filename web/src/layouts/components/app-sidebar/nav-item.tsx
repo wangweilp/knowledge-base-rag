@@ -49,15 +49,16 @@ export function NavItemLink({ item }: { item: NavItem }) {
         aria-label={t(item.labelKey)}
         aria-current={isActive ? 'page' : undefined}
         className={cn(
-          'h-10 justify-start gap-1 p-0 text-base',
+          'relative h-10 w-full min-w-0 justify-start gap-1 rounded-lg p-0 font-medium focus-visible:ring-1 focus-visible:ring-brand-accent',
           collapsed
             ? 'size-10 justify-center p-0'
             : 'max-md:size-10 max-md:justify-center max-md:p-0',
-          isActive && 'bg-bg-card text-text-primary',
+          isActive &&
+            'bg-brand-accent/10 text-brand-accent hover:bg-brand-accent/15 after:absolute after:inset-y-2.5 after:start-0 after:w-0.5 after:rounded-full after:bg-brand-accent',
         )}
       >
         <span className="flex size-10 shrink-0 items-center justify-center">
-          <Icon className="size-5 shrink-0 stroke-[1.5]" />
+          <Icon className="size-[18px] shrink-0 stroke-[1.7]" />
         </span>
         <span className={cn('hidden truncate', !collapsed && 'md:inline')}>
           {t(item.labelKey)}
@@ -127,15 +128,15 @@ export function CollapsibleNavGroup({
           aria-controls={id}
           onClick={toggleExpanded}
           className={cn(
-            'h-10 justify-start gap-1 p-0 text-base',
+            'h-10 w-full min-w-0 justify-start gap-1 rounded-lg p-0 font-medium focus-visible:ring-1 focus-visible:ring-brand-accent',
             collapsed
               ? 'size-10 justify-center p-0'
               : 'max-md:size-10 max-md:justify-center max-md:p-0',
-            isActive && 'text-text-primary',
+            isActive && 'text-brand-accent',
           )}
         >
           <span className="flex size-10 shrink-0 items-center justify-center">
-            <Icon className="size-5 shrink-0 stroke-[1.5]" />
+            <Icon className="size-[18px] shrink-0 stroke-[1.7]" />
           </span>
           <span
             className={cn(
@@ -177,11 +178,12 @@ export function CollapsibleNavGroup({
                     aria-label={t(child.labelKey)}
                     aria-current={isChildActive ? 'page' : undefined}
                     className={cn(
-                      'h-9 justify-start gap-2.5 px-3 text-sm',
+                      'h-9 min-w-0 justify-start gap-2.5 rounded-lg px-3 text-sm focus-visible:ring-1 focus-visible:ring-brand-accent',
                       collapsed
                         ? 'size-9 justify-center p-0'
                         : 'max-md:size-9 max-md:justify-center max-md:p-0',
-                      isChildActive && 'bg-bg-card text-text-primary',
+                      isChildActive &&
+                        'bg-brand-accent/10 text-brand-accent hover:bg-brand-accent/15',
                     )}
                   >
                     {ChildIcon && <ChildIcon className="size-4 shrink-0" />}

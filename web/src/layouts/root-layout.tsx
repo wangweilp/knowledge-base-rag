@@ -36,7 +36,7 @@ export function RootLayoutContainer({ children }: React.PropsWithChildren) {
 
                       <AppSidebar />
 
-                      <main className="size-full min-w-0 min-h-0 overflow-hidden">
+                      <main className="size-full min-w-0 min-h-0 overflow-hidden bg-bg-component">
                         {children}
                       </main>
                     </div>

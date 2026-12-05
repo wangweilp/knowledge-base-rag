@@ -106,15 +106,15 @@ function AppSidebarContent() {
   return (
     <aside
       className={cn(
-        'flex h-full w-16 shrink-0 flex-col overflow-hidden bg-bg-base transition-[width] duration-300 ease-in-out',
+        'flex h-full min-h-0 w-16 shrink-0 flex-col overflow-hidden bg-bg-base transition-[width] duration-300 ease-in-out motion-reduce:transition-none',
         !collapsed && 'md:w-60',
         collapsed && activeSecondarySidebar && 'border-r border-border-button',
       )}
     >
       <SidebarHeader
         className={cn(
-          'justify-center px-4',
-          !collapsed && 'md:justify-start pl-4',
+          'justify-center border-b border-border-button px-3',
+          !collapsed && 'md:justify-start md:px-4',
         )}
       >
         {!(collapsed && collapsedSecondarySidebar) && (
@@ -122,24 +122,21 @@ function AppSidebarContent() {
             to={Routes.Root}
             aria-label="RAGFlow"
             className={cn(
-              'flex size-10 shrink-0 items-center justify-center',
+              'flex h-10 min-w-0 items-center justify-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent',
+              collapsed && 'size-10',
               collapsedSecondarySidebar && 'max-md:hidden',
             )}
           >
-            <img
-              src="/logo.svg"
-              alt="RAGFlow logo"
+            <img src="/logo.svg" alt="" className="size-8 shrink-0" />
+            <span
               className={cn(
-                'size-8 transition-[width,height] duration-300 ease-in-out',
-                { 'size-5': collapsed },
+                'hidden truncate text-base font-semibold tracking-tight',
+                !collapsed && 'md:block',
               )}
-            />
+            >
+              RAGFlow
+            </span>
           </Link>
-        )}
-        {!collapsed && (
-          <div className="hidden w-36 shrink-0 md:block">
-            <EnterpriseSidebarTenantSwitcher />
-          </div>
         )}
         {collapsedSecondarySidebar && (
           <div
@@ -161,7 +158,13 @@ function AppSidebarContent() {
         )}
       </SidebarHeader>
 
-      <nav className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-3 md:px-3">
+      {!collapsed && (
+        <div className="hidden min-w-0 shrink-0 border-b border-border-button px-4 py-2 empty:hidden md:block">
+          <EnterpriseSidebarTenantSwitcher />
+        </div>
+      )}
+
+      <nav className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-4">
         <ul className="flex min-w-0 flex-col gap-1">
           {primaryNavItems.map((item) => (
             <li key={item.key}>

@@ -2,6 +2,7 @@ import { CardContainer } from '@/components/card-container';
 import { HomeCard } from '@/components/home-card';
 import { AgentCategory } from '@/constants/agent';
 import { useNavigatePage } from '@/hooks/logic-hooks/navigate-hooks';
+import { ChevronRight } from 'lucide-react';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -66,7 +67,15 @@ function RecentCard({ recent, onOpen }: RecentCardProps) {
       testId={`recent-card-${recent.id}`}
       data={recent}
       onClick={handleOpen}
-      moreDropdown={null}
+      moreDropdown={
+        <ChevronRight
+          aria-hidden="true"
+          className="size-4 text-text-secondary rtl:rotate-180"
+        />
+      }
+      className="min-h-24 gap-3.5 rounded-xl border border-border-button bg-bg-base px-4 py-4 shadow-none transition-colors hover:border-brand-accent/45 hover:shadow-none"
+      contentClassName="w-full text-text-secondary"
+      descriptionClassName="text-sm"
     />
   );
 }
@@ -107,14 +116,17 @@ export function Recents() {
       <header>
         <h2
           id="home-recents-title"
-          className="mb-2.5 text-2xl font-semibold leading-8"
+          className="mb-4 text-lg font-semibold tracking-tight sm:text-xl"
         >
           {t('home.recents')}
         </h2>
       </header>
 
       {recents.length > 0 ? (
-        <CardContainer className="gap-4">
+        <CardContainer
+          className="gap-3 2xl:grid-cols-4"
+          showBottomSpacer={false}
+        >
           {recents.map((recent) => (
             <RecentCard key={recent.id} recent={recent} onOpen={handleOpen} />
           ))}

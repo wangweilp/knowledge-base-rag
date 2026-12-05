@@ -14,20 +14,17 @@
  *  limitations under the License.
  */
 
-import { cn } from '@/lib/utils';
-
 export function RAGFlowLogo({
   onClick,
 }: {
   onClick?: React.MouseEventHandler<HTMLHeadingElement>;
 }) {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-3">
+      <img src="/logo.svg" alt="" className="size-11 shrink-0" />
       <h1
         onClick={onClick}
-        className={cn(
-          'bg-gradient-to-l from-[#40EBE3] to-[#4A51FF] bg-clip-text text-4xl font-bold',
-        )}
+        className="text-4xl font-semibold tracking-tight text-text-primary"
       >
         RAGFlow
       </h1>

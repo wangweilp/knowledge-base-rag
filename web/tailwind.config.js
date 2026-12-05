@@ -91,6 +91,11 @@ module.exports = {
           DEFAULT: 'rgb(var(--accent-primary) / <alpha-value>)',
           5: 'rgba(var(--accent-primary) / 0.05)', // 5%
         },
+        'brand-accent': 'rgb(var(--brand-accent) / <alpha-value>)',
+        'brand-panel': 'var(--brand-panel)',
+        'brand-panel-text': 'var(--brand-panel-text)',
+        'brand-panel-muted': 'var(--brand-panel-muted)',
+        'brand-highlight': 'rgb(var(--brand-highlight) / <alpha-value>)',
         'bg-accent': 'var(--bg-accent)',
         'state-success': {
           DEFAULT: 'rgb(var(--state-success) / <alpha-value>)',
